@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recorta</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="empty">
+  <svg hidden>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.500L13 5v14l-5.500-4.500H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9.5h3.500L13 5v14l-5.500-4.500H4z" fill="currentColor"/><path d="M16 9.500l5 5M21 9.500l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M7 2v15h15M2 7h15v15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.500 4v16M16.500 4v16M3 9h4.500M3 15h4.500M16.500 9H21M16.500 15H21" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </svg>
+
+  <header data-tauri-drag-region>
+    <svg class="logo"><use href="#i-logo"/></svg>
+    <span class="brand" data-tauri-drag-region>Recorta</span>
+    <span id="name" data-tauri-drag-region></span>
+    <button id="lang" class="ghost"></button>
+    <button id="openOther" class="ghost" data-i18n="openOther"></button>
+    <button class="win" id="min" data-i18n-label="minimize">—</button>
+    <button class="win" id="max" data-i18n-label="maximize">▢</button>
+    <button class="win close" id="close" data-i18n-label="close">✕</button>
+  </header>
+
+  <main>
+    <button id="drop" class="glass">
+      <span class="orb"><svg><use href="#i-film"/></svg></span>
+      <strong data-i18n="drop"></strong>
+      <span data-i18n="dropHint"></span>
+      <small data-i18n="shortcuts"></small>
+    </button>
+
+    <section id="stageArea">
+      <div id="stage">
+        <video id="video" preload="auto" playsinline></video>
+        <div id="overlay">
+          <div id="box" hidden>
+            <b></b>
+            <i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i>
+          </div>
+        </div>
+      </div>
+      <figure id="pip" class="glass" hidden><canvas></canvas><figcaption data-i18n="result"></figcaption></figure>
+    </section>
+
+    <section id="controls" class="glass">
+      <div class="row">
+        <button id="play" class="round" data-i18n-label="play"><svg><use href="#i-play"/></svg></button>
+        <div id="track">
+          <canvas id="strip"></canvas>
+          <div class="shade" id="before"></div>
+          <div class="shade" id="after"></div>
+          <div id="range"></div>
+          <div id="head"></div>
+          <div id="hStart" class="handle" tabindex="0" data-i18n-label="start"></div>
+          <div id="hEnd" class="handle" tabindex="0" data-i18n-label="end"></div>
+        </div>
+        <button id="mute" class="round" data-i18n-label="mute"><svg><use href="#i-sound"/></svg></button>
+      </div>
+      <div class="row times">
+        <label><span data-i18n="start"></span> <input id="tStart" spellcheck="false"></label>
+        <span id="summary"><strong id="length"></strong><span id="size"></span><em id="badge"></em></span>
+        <label><span data-i18n="end"></span> <input id="tEnd" spellcheck="false"></label>
+      </div>
+      <div class="row">
+        <div class="seg" id="modes">
+          <button data-mode="none" class="on" data-i18n="full"></button>
+          <button data-mode="crop" data-i18n="crop"></button>
+          <button data-mode="zoom" data-i18n="zoom"></button>
+        </div>
+        <div class="seg" id="ratios" hidden>
+          <button data-ratio="0" class="on" data-i18n="free"></button>
+          <button data-ratio="1.7777778">16:9</button>
+          <button data-ratio="0.5625">9:16</button>
+          <button data-ratio="1">1:1</button>
+        </div>
+        <span class="grow"></span>
+        <label class="check" data-i18n-title="exactHint"><input type="checkbox" id="exact"> <span data-i18n="exact"></span></label>
+        <label class="check" id="turboLabel" data-i18n-title="turboHint" hidden><input type="checkbox" id="turbo"> <span data-i18n="turbo"></span></label>
+        <button id="export" class="primary" data-i18n="export"></button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="glass" role="status" hidden>
+    <span id="msg"></span>
+    <div id="bar"><i></i></div>
+    <span id="percent"></span>
+    <button id="action" class="ghost"></button>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Recorta",
+  "version": "1.1.0",
+  "identifier": "app.recorta.portable",
+  "build": { "frontendDist": "ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{
+      "title": "Recorta", "width": 960, "height": 700, "minWidth": 720, "minHeight": 560,
+      "decorations": false, "transparent": true, "center": true,
+      "windowEffects": { "effects": ["acrylic"] }
+    }],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' asset: http://asset.localhost; connect-src ipc: http://ipc.localhost",
+      "assetProtocol": { "enable": true, "scope": [] }
+    }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.ico"] }
+}
